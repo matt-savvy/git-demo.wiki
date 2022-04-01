@@ -2,6 +2,8 @@
 
 Some basics to get you through the day to day. 
 
+Read [Pro Git](https://git-scm.com/book/en/v2) for free online. You'll learn so much. 
+
 ### git config core.editor
 
 #### Want to use your preferred editor instead of the default?
