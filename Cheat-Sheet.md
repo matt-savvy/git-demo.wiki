@@ -1,5 +1,7 @@
 ## Pre-reqs
 
+Some basics to get you through the day to day. 
+
 ### git config core.editor
 
 #### Want to use your preferred editor instead of the default?
