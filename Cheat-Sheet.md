@@ -90,6 +90,8 @@ Useful also for
 
 # Workflows
 
+Putting the building blocks together to clean up your history. 
+
 ## Reset workflow
 
 ### For when you made a bunch of commits that you want to redo.
