@@ -2,7 +2,8 @@
 
 Some basics to get you through the day to day. 
 
-Read [Pro Git](https://git-scm.com/book/en/v2) for free online. You'll learn so much. 
+### TLDR
+If you take away one thing, it's that you should read [Pro Git](https://git-scm.com/book/en/v2), available free online. You'll learn so much. 
 
 ### git config core.editor
 
