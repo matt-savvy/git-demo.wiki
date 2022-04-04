@@ -16,6 +16,16 @@ See more here [https://git-scm.com/book/en/v2/Appendix-C%3A-Git-Commands-Setup-a
 
 You can also set your preferred `difftool` and `mergetool`.
 
+### config commit.verbose
+
+#### See a diff in the commit message
+
+You are about to write your commit message but you want to see exactly what
+you just did while you figure out what to write.
+- `git config --global commit.verbose true` to update your global config
+    - `commit.verbose` will show you the diff in the editor while you write your
+commit message
+
 ### git show
 
 #### See changes made in one commit
@@ -40,16 +50,6 @@ the same commit.
 - repeat
 
 This is a command line way to do what might be a common flow in your IDE.
-
-### config commit.verbose
-
-#### See a diff in the commit message
-
-You are about to write your commit message but you want to see exactly what
-you just did while you figure out what to write.
-- `git config --global commit.verbose true` to update your global config
-    - `commit.verbose` will show you the diff in the editor while you write your
-commit message
 
 ### commit --amend
 
