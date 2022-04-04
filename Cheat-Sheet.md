@@ -297,15 +297,15 @@ You can use `rebase -i` to drop the commits that are now part of `master`.
 - Your branch will now contain only the commits unique to `branch-B`, as if this had been
 branched off of `master` with `branch-A` already squashed
 
-#### Try this yourself with the `rebase-drop` branch!
+#### Try this yourself with the `rebase-i-dependent-branches` branch!
 - `git checkout master` to checkout master
 - `git merge --no-commit --no-ff bisect-demo` to squash instead of fast-forwarding
 - `git commit` to create your squashed commit
-- `git checkout rebase-drop` to checkout `rebase-drop` branch
+- `git checkout rebase-i-dependent-branches` to checkout `rebase-i-dependent-branches` branch
 - `git log --oneline` to see the history. notice this is branched off of our
-  `bisect-demo` branch. Take note of the commits that are unique to `rebase-drop`
+  `bisect-demo` branch. Take note of the commits that are unique to `rebase-i-dependent-branches`
 - `git rebase -i master` to enter interactive rebase
-- Delete lines for all but the commits that are unique to `rebase-drop`
+- Delete lines for all but the commits that are unique to `rebase-i-dependent-branches`
 - Save and quit editor (same as making a commit)
-- Your branch will now contain only the commits unique to  `rebase-drop` as if this
+- Your branch will now contain only the commits unique to  `rebase-i-dependent-branches` as if this
 had been branched off of `master` with `bisect-demo` already squashed
