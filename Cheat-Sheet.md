@@ -1,9 +1,4 @@
-## Pre-reqs
-
-Some basics to get you through the day to day.
-
-### TLDR
-If you take away one thing, it's that you should read [Pro Git](https://git-scm.com/book/en/v2), available free online. You'll learn so much.
+## Config
 
 ### git config core.editor
 
@@ -25,6 +20,13 @@ you just did while you figure out what to write.
 - `git config --global commit.verbose true` to update your global config
     - `commit.verbose` will show you the diff in the editor while you write your
 commit message
+
+## Pre-reqs
+
+Some basics to get you through the day to day.
+
+### TLDR
+If you take away one thing, it's that you should read [Pro Git](https://git-scm.com/book/en/v2), available free online. You'll learn so much.
 
 ### git show
 
