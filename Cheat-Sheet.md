@@ -1,9 +1,9 @@
 ## Pre-reqs
 
-Some basics to get you through the day to day. 
+Some basics to get you through the day to day.
 
 ### TLDR
-If you take away one thing, it's that you should read [Pro Git](https://git-scm.com/book/en/v2), available free online. You'll learn so much. 
+If you take away one thing, it's that you should read [Pro Git](https://git-scm.com/book/en/v2), available free online. You'll learn so much.
 
 ### git config core.editor
 
@@ -66,6 +66,53 @@ this commit.
 
 `git commit --amend --no-edit` to skip the screen and just use the existing message.
 
+### rebase --interactive / rebase -i
+
+#### Drop a commit or commits from a branch
+
+You have a branch. You want to remove a commit or commits from the history between now and
+`master`.
+
+- `git checkout feature-branch` to checkout your feature branch
+- `git rebase -i master` to enter interactive rebase, targeting `master`.
+- Change `pick` to `drop` or delete the lines for any commits you want to drop. For example:
+```
+pick ded9770 Rename number to num
+drop d1a5080 Add new functions and rename values and convert to arrays
+pick cb4e550 Add new game mode to dict
+pick 9451c94 Update rules
+```
+- Save and quit editor (same as making a commit)
+- Rebase will run, prompting you to resolve any merge conflicts if needed
+    - Resolve merge conflicts, then using `git rebase --continue` to continue
+- It will be as if `feature-branch` never contained the dropped commit.
+
+#### Try this yourself with the `rebase-drop` branch!
+
+- `git checkout rebase-drop`
+- `git log --oneline master..` to see all commits on this branch that aren't part of `master`
+- We are told that there is a bug in the commit with message: "Update game, add getFirstLetter"
+- `git rebase -i master` to enter interactive rebase
+- delete the line with the commit we want to remove
+- Save and quit editor (same as making a commit)
+- Rebase will run
+- `git log --oneline master..` to see all commits on this branch that aren't part of `master`,
+notice that our offending commit does not exist here at all.
+- `git log --oneline --graph rebase-drop origin/rebase-drop` to compare your branch with the
+remote branch. Notice `origin/rebase-drop` share a common history right up until the commit
+that we dropped, then each has their own path.
+- This is normally where you would `git push --force` to make the remote branch match your
+local branch.
+
+Messed something up or otherwise just want to get back to where you were before the rebase?
+- `git reflog` to show the logs of your refs
+    - this shows all the refs that `HEAD` has referred to in reverse chronological order
+- find point you want to get back to
+    - in this case, the first commit below `HEAD@{n}: rebase (start): checkout master`
+- copy that commit hash
+- `git reset --hard <commit hash>` to make your branch point to this commit, dropping all changes
+    - It'll be as if you never rebased in the first place
+
 ### reset
 
 #### Make branch point to a specific commit, putting all changes in your working tree.
@@ -93,7 +140,7 @@ Useful also for
 
 # Workflows
 
-Putting the building blocks together to clean up your history. 
+Putting the building blocks together to clean up your history.
 
 ## Reset workflow
 
