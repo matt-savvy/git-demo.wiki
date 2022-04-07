@@ -358,3 +358,131 @@ branched off of `master` with `branch-A` already squashed
 - Save and quit editor (same as making a commit)
 - Your branch will now contain only the commits unique to  `rebase-i-dependent-branches` as if this
 had been branched off of `master` with `bisect-demo` already squashed
+
+# Merge / Rebase
+
+## merge strategy fast-forward
+
+Scenario: `feature-branch` is branched off the tip of `master`.
+
+```
+.git/refs/heads/master: D
+.git/refs/heads/feature-branch: G
+
+                             E---F---G feature-branch
+                            /
+               A---B---C---D master
+```
+
+Result is a linear history with no merge commit. The pointer for `master` just
+gets updated to now point to the tip of `feature-branch`. Nothing else needs to
+happen.
+
+```
+.git/refs/heads/master: G
+.git/refs/heads/feature-branch: G
+
+
+               A---B---C---D---E---F---G master, feature-branch
+```
+
+This gives you a clean history that is like a linked list. Each commit only has one parent.
+
+## merge strategy recursive
+
+Scenario: `feature-branch` was branched off `master`, but more commits have been
+added to `master` that `feature-branch` doesn't have.
+
+```
+.git/refs/heads/master: I
+.git/refs/heads/feature-branch: G
+
+                             E---F---G feature-branch
+                            /
+               A---B---C---D---H---I master
+```
+
+Result is a merge commit (J) that has has multiple parents and ends up with a
+non-linear history. Commit J has 2 parents: I, G
+
+
+```
+.git/refs/heads/master: J
+.git/refs/heads/feature-branch: G
+
+
+                             E---F---G feature-branch
+                            /         \
+               A---B---C---D---H---I---J master
+```
+
+## rebase
+
+Same as last scenario: `feature-branch` was branched off `master`, but more commits
+have been added to `master` that `feature-branch` doesn't have.
+
+```
+.git/refs/heads/master: I
+.git/refs/heads/feature-branch: G
+
+                             E---F---G feature-branch
+                            /
+               A---B---C---D---H---I master
+```
+
+Each commit is applied to the current tip of `master`. Result is now as if `feature-branch`
+had been branched directly off of I, the current tip of `master`.
+
+
+```
+.git/refs/heads/master: I
+.git/refs/heads/feature-branch: G`
+
+E` is just notation that indicates that this is the contents of commit E but is
+actually a new commit since it has a different parent, timestamp, and is
+potentially updated content from resolving conflicts.
+
+
+                                     E`---F`---G` feature-branch
+                                    /
+               A---B---C---D---H---I master
+```
+
+Notice that this is now a scenario where `feature-branch` can be merged cleanly
+with a simple fast-forward.
+
+
+```
+               A---B---C---D---H---I---E`---F`---G` master, feature-branch
+```
+
+## squash merge
+
+Same as last scenario. `feature-branch` was branched off `master`, but more commits
+have been added to `master` that `feature-branch` doesn't have.
+
+```
+.git/refs/heads/master: I
+.git/refs/heads/feature-branch: G
+
+                             E---F---G feature-branch
+                            /
+               A---B---C---D---H---I master
+```
+### squash merge
+
+All changes get applied to `master`, squashed into one new commit. As if you
+wrote your entire branch in one go.
+
+J includes all the contents of E, F, and G. Notice that J has only one parent,
+letting `master` keep a clean, linear history.
+
+```
+.git/refs/heads/master: J
+.git/refs/heads/feature-branch: G
+
+
+                             E---F---G feature-branch
+                            /
+               A---B---C---D---H---I---J master
+```
