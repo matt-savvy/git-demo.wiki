@@ -184,13 +184,16 @@ Messed something up or otherwise just want to get back to where you were before 
 
 #### This flow isn't good for
 - cleaning up messy refactors
-Ideally a refactor will be done methodically and deliberately, committing at each step of the way. Mostly
-the intermediate steps will get lost in this flow, making it harder to read and review. Reset workflow is no
-replacement for making your changes in a intentional way in the first place.
+
+Ideally a refactor will be done methodically and deliberately, committing at
+each step of the way. Mostly the intermediate steps will get lost in this flow,
+making it harder to read and review. Reset workflow is no replacement for
+making your changes in a intentional way in the first place.
 
 - cleaning up code with unrelated changes happening on the same lines
-If one change should be part of one commit and another change on the same line should be another commit, there's
-not a lot of easy ways to deal with this. The best way I know is still bad:
+If one change should be part of one commit and another change on the same line
+should be another commit, there's not a lot of easy ways to deal with this. The
+best way I know is still bad:
     - On a line you want to stage, revert the unrelated changes by hand.
     - Use `git add -p` and `git add <file>` to stage the changes you want for this commit.
     - `git commit` to commit your changes.
