@@ -314,13 +314,13 @@ parents (merge commit). This leaves your history as a list that can easily be bi
 
 Two ways to get this kind of history
 1. always squash (`git merge --squash`) when merging. This makes an entire
-   branch's worth of changes get applied as if it were one commit. Not ideal,
-   especially for `git bisect`. You'll narrow it down to the commit that
-   introduced the bug, but if the branch was very large, this might not narrow it
-   down enough to be helpful.
+branch's worth of changes get applied as if it were one commit. Not always
+ideal, especially for `git bisect`. You'll narrow it down to the commit that
+introduced the bug, but if the branch was very large, this might not narrow it
+down enough to be helpful.
 
 2. rebase branches onto their target branch before merging. This will allow the
-   target branch to be fast-forwarded, preventing the need for a merge commit.
+target branch to be fast-forwarded, preventing the need for a merge commit.
 
 ## dependent branch rebase -i workflow
 
